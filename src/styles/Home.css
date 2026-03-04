@@ -1,0 +1,1065 @@
+/* ==========================================================================
+   HOME DASHBOARD
+   ========================================================================== */
+.home-dashboard {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   DASHBOARD HEADER
+   ========================================================================== */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px 25px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(24, 129, 188, 0.1);
+  animation: slideInDown 0.5s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  color: #113E6C;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-icon {
+  font-size: 2.5rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.dashboard-subtitle {
+  color: #7f8c8d;
+  font-size: 1rem;
+}
+
+.header-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ==========================================================================
+   DATE RANGE PICKER
+   ========================================================================== */
+.date-range-picker {
+  position: relative;
+}
+
+.date-range-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: white;
+  border: 2px solid #eef2f6;
+  border-radius: 12px;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 280px;
+}
+
+.date-range-btn:hover {
+  border-color: #1881BC;
+  color: #1881BC;
+}
+
+.date-range-btn svg {
+  transition: all 0.3s ease;
+}
+
+.date-range-btn:hover svg {
+  color: #1881BC;
+}
+
+.date-picker-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  z-index: 1000;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid #eef2f6;
+  overflow: hidden;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* React DatePicker Custom Styles */
+.react-datepicker {
+  font-family: inherit !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.react-datepicker__header {
+  background: linear-gradient(135deg, #1881BC, #113E6C) !important;
+  border-bottom: none !important;
+  border-radius: 12px 12px 0 0 !important;
+  padding: 15px !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.react-datepicker__day-name {
+  margin: 5px !important;
+}
+
+.react-datepicker__month {
+  padding: 15px !important;
+  background: white !important;
+}
+
+.react-datepicker__day {
+  margin: 5px !important;
+  width: 35px !important;
+  height: 35px !important;
+  line-height: 35px !important;
+  border-radius: 50% !important;
+  transition: all 0.3s ease !important;
+}
+
+.react-datepicker__day:hover {
+  background: rgba(24, 129, 188, 0.1) !important;
+  color: #1881BC !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range {
+  background: linear-gradient(135deg, #1881BC, #113E6C) !important;
+  color: white !important;
+}
+
+.react-datepicker__day--in-selecting-range {
+  background: rgba(24, 129, 188, 0.3) !important;
+}
+
+.react-datepicker__navigation {
+  top: 15px !important;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: white !important;
+}
+
+/* ==========================================================================
+   REFRESH BUTTON
+   ========================================================================== */
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: white;
+  border: 2px solid #eef2f6;
+  border-radius: 12px;
+  color: #7f8c8d;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.refresh-btn:hover {
+  border-color: #1881BC;
+  color: #1881BC;
+}
+
+.refresh-btn.refreshing {
+  background: linear-gradient(135deg, #1881BC, #113E6C);
+  border-color: transparent;
+  color: white;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   DATE RANGE STATS
+   ========================================================================== */
+.date-range-stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.range-stat-card {
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f6;
+  transition: all 0.3s ease;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.range-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: #1881BC;
+}
+
+.range-stat-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.range-stat-card:hover .range-stat-icon {
+  transform: scale(1.1) rotate(360deg);
+}
+
+.range-stat-content {
+  flex: 1;
+}
+
+.range-stat-label {
+  display: block;
+  font-size: 11px;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.range-stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   ERROR BANNER
+   ========================================================================== */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: #fee;
+  border-left: 5px solid #e74c3c;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  color: #c0392b;
+  animation: slideInError 0.3s ease-out;
+}
+
+@keyframes slideInError {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.retry-btn {
+  margin-left: auto;
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid #e74c3c;
+  border-radius: 8px;
+  color: #e74c3c;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.retry-btn:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* ==========================================================================
+   STATS GRID MODERN
+   ========================================================================== */
+.stats-grid-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card-modern {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid;
+  transition: all 0.3s ease;
+}
+
+.stat-card-modern:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon-wrapper {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.stat-card-modern:hover .stat-icon-wrapper {
+  transform: scale(1.1) rotate(360deg);
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-label {
+  display: block;
+  font-size: 13px;
+  color: #7f8c8d;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   STATUS SUMMARY
+   ========================================================================== */
+.status-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid #eef2f6;
+}
+
+.status-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.status-card.pending {
+  border-left: 4px solid #f39c12;
+}
+.status-card.completed {
+  border-left: 4px solid #27ae60;
+}
+.status-card.cancelled {
+  border-left: 4px solid #e74c3c;
+}
+
+.status-card svg {
+  width: 40px;
+  height: 40px;
+}
+
+.status-card.pending svg { color: #f39c12; }
+.status-card.completed svg { color: #27ae60; }
+.status-card.cancelled svg { color: #e74c3c; }
+
+.status-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.status-label {
+  font-size: 13px;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   CHART CONTROLS
+   ========================================================================== */
+.chart-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.chart-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: white;
+  border: 2px solid #eef2f6;
+  border-radius: 30px;
+  color: #7f8c8d;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.chart-control:hover {
+  border-color: #1881BC;
+  color: #1881BC;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(24, 129, 188, 0.15);
+}
+
+.chart-control.active {
+  background: linear-gradient(135deg, #1881BC, #113E6C);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(24, 129, 188, 0.3);
+}
+
+.chart-control svg {
+  transition: transform 0.3s ease;
+}
+
+.chart-control:hover svg {
+  transform: scale(1.2);
+}
+
+/* ==========================================================================
+   CHARTS GRID
+   ========================================================================== */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.chart-card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f6;
+  animation: fadeInChart 0.5s ease-out;
+}
+
+@keyframes fadeInChart {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.chart-card h3 {
+  color: #113E6C;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1881BC;
+}
+
+/* ==========================================================================
+   PERFORMANCE TABLE
+   ========================================================================== */
+.performance-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.performance-table th {
+  text-align: left;
+  padding: 15px 12px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  color: #2c3e50;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid #1881BC;
+}
+
+.performance-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eef2f6;
+  color: #2c3e50;
+  font-size: 13px;
+}
+
+.performance-table tr {
+  transition: all 0.3s ease;
+}
+
+.performance-table tr:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tranche-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tranche-cell svg {
+  width: 18px;
+  height: 18px;
+}
+
+.success-text {
+  color: #27ae60;
+  font-weight: 600;
+}
+
+.danger-text {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.progress-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar-small {
+  width: 80px;
+  height: 6px;
+  background: #eef2f6;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill-small {
+  height: 100%;
+  background: linear-gradient(90deg, #27ae60, #2ecc71);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   PERIOD ICONS
+   ========================================================================== */
+.period-icon.morning { color: #f39c12; }
+.period-icon.afternoon { color: #e67e22; }
+.period-icon.evening { color: #9b59b6; }
+.period-icon.night { color: #34495e; }
+
+/* ==========================================================================
+   QUICK ACTIONS
+   ========================================================================== */
+.quick-actions {
+  margin-top: 30px;
+}
+
+.quick-actions h3 {
+  color: #113E6C;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background: white;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #2c3e50;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f6;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #1881BC, #113E6C);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.action-card:hover::before {
+  transform: translateX(0);
+}
+
+.action-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(24, 129, 188, 0.15);
+}
+
+.action-card svg {
+  color: #1881BC;
+  transition: all 0.3s ease;
+}
+
+.action-card:hover svg {
+  transform: scale(1.2) rotate(360deg);
+  color: #113E6C;
+}
+
+.action-card span {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   LOADING SCREEN
+   ========================================================================== */
+.loading-screen {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-spinner {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 30px;
+}
+
+.spinner-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 4px solid transparent;
+  border-top-color: #1881BC;
+  border-radius: 50%;
+  animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+.spinner-ring:nth-child(2) {
+  width: 80%;
+  height: 80%;
+  top: 10%;
+  left: 10%;
+  animation-direction: reverse;
+  animation-duration: 1s;
+  border-top-color: #113E6C;
+}
+
+.spinner-ring:nth-child(3) {
+  width: 60%;
+  height: 60%;
+  top: 20%;
+  left: 20%;
+  animation-duration: 0.8s;
+  border-top-color: #1881BC80;
+}
+
+.loading-text {
+  color: #7f8c8d;
+  font-size: 1.2rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .date-range-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .header-actions-right {
+    width: 100%;
+    flex-direction: column;
+  }
+  
+  .date-range-picker {
+    width: 100%;
+  }
+  
+  .date-range-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .date-picker-dropdown {
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-dashboard {
+    padding: 16px;
+  }
+  
+  .dashboard-header {
+    padding: 20px;
+  }
+  
+  .dashboard-title {
+    font-size: 1.8rem;
+  }
+  
+  .title-icon {
+    font-size: 2rem;
+  }
+  
+  .stats-grid-modern {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .status-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .date-range-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .range-stat-card {
+    padding: 12px;
+  }
+  
+  .range-stat-value {
+    font-size: 20px;
+  }
+  
+  .chart-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .chart-control {
+    flex: 1;
+    justify-content: center;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  
+  .chart-card {
+    padding: 16px;
+  }
+  
+  .chart-card h3 {
+    font-size: 16px;
+  }
+  
+  .actions-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .performance-table {
+    font-size: 11px;
+  }
+  
+  .performance-table th,
+  .performance-table td {
+    padding: 8px 6px;
+  }
+  
+  .progress-bar-small {
+    width: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .date-range-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .range-stat-card {
+    min-width: 100%;
+  }
+  
+  .chart-controls {
+    flex-direction: column;
+  }
+  
+  .chart-control {
+    width: 100%;
+  }
+  
+  .performance-table {
+    font-size: 10px;
+  }
+  
+  .performance-table th,
+  .performance-table td {
+    padding: 6px 4px;
+  }
+  
+  .tranche-cell {
+    gap: 4px;
+  }
+  
+  .tranche-cell svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+@media print {
+  .dashboard-header,
+  .header-actions-right,
+  .chart-controls,
+  .quick-actions,
+  .refresh-btn,
+  .date-range-picker,
+  .error-banner,
+  .retry-btn {
+    display: none !important;
+  }
+  
+  .home-dashboard {
+    padding: 0;
+  }
+  
+  .stats-grid-modern,
+  .status-summary,
+  .date-range-stats,
+  .charts-grid {
+    break-inside: avoid;
+  }
+  
+  .stat-card-modern,
+  .status-card,
+  .range-stat-card,
+  .chart-card {
+    border: 1px solid #000;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  
+  .performance-table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  .performance-table th,
+  .performance-table td {
+    border: 1px solid #000;
+  }
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animation Classes */
+.animate-slide-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+.animate-scale {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* ==========================================================================
+   TOOLTIP STYLES
+   ========================================================================== */
+.custom-tooltip {
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eef2f6;
+}
+
+.custom-tooltip .label {
+  color: #7f8c8d;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.custom-tooltip .value {
+  color: #2c3e50;
+  font-size: 14px;
+  font-weight: 600;
+}
