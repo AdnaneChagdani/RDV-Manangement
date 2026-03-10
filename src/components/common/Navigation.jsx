@@ -54,7 +54,7 @@ const Navigation = () => {
           <div className="nav-right">
             <button className="notification-btn">
               <Bell size={20} />
-              <span className="notification-badge">3</span>
+              <span className="notification-badge">1</span>
             </button>
             
             <div className="profile-dropdown">
@@ -73,7 +73,7 @@ const Navigation = () => {
                   <div className="profile-header">
                     <UserCircle size={40} />
                     <div>
-                      <h4>Admin User</h4>
+                      <h4>Admin</h4>
                       <p>admin@rdv.com</p>
                     </div>
                   </div>
