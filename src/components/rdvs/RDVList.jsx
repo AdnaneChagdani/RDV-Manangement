@@ -29,7 +29,8 @@ import {
   Phone,
   Mail,
   Hash,
-  Info
+  Info,
+  Ban
 } from 'lucide-react';
 import { rdvService } from '../../services/rdvService';
 import Modal from '../common/Modal';
@@ -64,8 +65,9 @@ const RDVList = () => {
     try {
       setLoading(true);
       setError('');
+      console.log('Fetching RDVs from backend...');
       const response = await rdvService.getAll();
-      console.log('Fetched RDVs:', response.data);
+      console.log('RDVs fetched:', response.data);
       setRdvs(response.data || []);
       setFilteredRdvs(response.data || []);
     } catch (err) {
@@ -784,7 +786,7 @@ Generated on: ${new Date().toLocaleString()}
         </ErrorBoundary>
       </Modal>
 
-      {/* View Details Modal - FIXED VERSION */}
+      {/* View Details Modal */}
       <Modal
         isOpen={isViewModalOpen}
         onClose={() => {
@@ -820,12 +822,17 @@ Generated on: ${new Date().toLocaleString()}
                 </h3>
                 <div className="details-content">
                   <div className="details-row">
+                    <span className="details-label">ID:</span>
+                    <span className="details-value">#{viewingRdv.id}</span>
+                  </div>
+                  <div className="details-row">
                     <span className="details-label">CIN:</span>
                     <span className="details-value">{viewingRdv.cin || 'N/A'}</span>
                   </div>
                   <div className="details-row">
                     <span className="details-label">Status:</span>
                     <span className={`status-badge-small ${getStatusClass(viewingRdv.statut)}`}>
+                      {getStatusIcon(viewingRdv.statut)}
                       {viewingRdv.statut}
                     </span>
                   </div>
@@ -901,6 +908,11 @@ Generated on: ${new Date().toLocaleString()}
           </div>
         ) : (
           <div className="details-loading">
+            <div className="loading-spinner">
+              <div className="spinner-ring"></div>
+              <div className="spinner-ring"></div>
+              <div className="spinner-ring"></div>
+            </div>
             <p>Loading details...</p>
           </div>
         )}

@@ -13,7 +13,8 @@ import {
   LogOut,
   Settings,
   Bell,
-  ChevronDown
+  ChevronDown,
+  Ban
 } from 'lucide-react';
 import '../../styles/Navigation.css';
 
@@ -37,7 +38,8 @@ const Navigation = () => {
     { path: '/containers', label: 'Containers', icon: Container, color: '#f39c12' },
     { path: '/rdvs', label: 'RDVs', icon: Calendar, color: '#9b59b6' },
     { path: '/tranches', label: 'Tranches', icon: Clock, color: '#e74c3c' },
-    { path: '/users', label: 'Users', icon: UserCircle, color: '#3498db' }
+    { path: '/users', label: 'Users', icon: UserCircle, color: '#3498db' },
+    { path: '/blockages', label: 'Blockages', icon: Ban, color: '#e67e22' }
   ];
 
   return (
@@ -54,7 +56,7 @@ const Navigation = () => {
           <div className="nav-right">
             <button className="notification-btn">
               <Bell size={20} />
-              <span className="notification-badge">1</span>
+              <span className="notification-badge">3</span>
             </button>
             
             <div className="profile-dropdown">
@@ -73,7 +75,7 @@ const Navigation = () => {
                   <div className="profile-header">
                     <UserCircle size={40} />
                     <div>
-                      <h4>Admin</h4>
+                      <h4>Admin User</h4>
                       <p>admin@rdv.com</p>
                     </div>
                   </div>

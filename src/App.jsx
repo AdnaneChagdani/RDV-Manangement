@@ -7,6 +7,7 @@ import ContainerList from './components/containers/ContainerList';
 import RDVList from './components/rdvs/RDVList';
 import TrancheList from './components/tranches/TrancheList';
 import UserList from './components/users/UserList';
+import BlockageList from './components/blockages/BlockageList';
 import ErrorBoundary from './components/ErrorBoundary';
 import './styles/App.css';
 
@@ -24,6 +25,7 @@ function App() {
               <Route path="/rdvs" element={<RDVList />} />
               <Route path="/tranches" element={<TrancheList />} />
               <Route path="/users" element={<UserList />} />
+              <Route path="/blockages" element={<BlockageList />} />
             </Routes>
           </ErrorBoundary>
         </main>
